@@ -1,0 +1,39 @@
+main > section > form {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #dce3ee;
+}
+.print-only {
+    display: none;
+}
+
+@media print {
+    .screen-only,
+    audio {
+        display: none;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    main {
+        width: 100%;
+        margin: 0;
+    }
+
+    main > section {
+        padding: 0;
+        border: 0;
+    }
+
+    h2,
+    h3 {
+        break-after: avoid;
+    }
+}

@@ -1,0 +1,37 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Defense Assistant</title>
+    <link rel="stylesheet" href="{% static 'defense/css/home.css' %}">
+    <link rel="stylesheet" href="{% static 'defense/css/styles.css' %}">
+</head>
+<body>
+    <main>
+        <h1>AI Defense Assistant</h1>
+        <a href="{% url 'new_defense' %}">Start Defense</a>
+        <section>
+            <h2>Defense Sessions</h2>
+
+            <ul>
+                {% for session in sessions %}
+                    <li>
+                        <a href="{% url 'defense_detail' session.pk %}">
+                            {{ session.thesis_title }}
+                        </a>
+                        <span>— Session #{{ session.pk }}</span>
+
+                        {% if session.questions_approved %}
+                            · <a href="{% url 'defense_report' session.pk %}">View Report</a>
+                        {% endif %}
+                    </li>
+                {% empty %}
+                    <li>No defense sessions yet.</li>
+                {% endfor %}
+            </ul>
+        </section>
+    </main>
+</body>
+</html>

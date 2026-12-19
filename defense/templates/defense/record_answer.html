@@ -1,0 +1,59 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Record Answer</title>
+    <link rel="stylesheet" href="{% static 'defense/css/record_answer.css' %}">
+    <link rel="stylesheet" href="{% static 'defense/css/styles.css' %}">
+    <script src="{% static 'defense/js/recording.js' %}" defer></script>
+    <script src="{% static 'defense/js/question_speech.js' %}" defer></script>
+    <script src="{% static 'defense/js/presentation_transcription.js' %}" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Record Answer {{ question_number }}</h1>
+        <p id="question-text">{{ question_text }}</p>
+        <button type="button" id="read-question" hidden>Read Question Aloud</button>
+        <p id="speech-status" role="status"></p>
+
+        <button type="button" id="start-recording">Start Recording</button>
+        <button type="button" id="stop-recording" disabled>Stop Recording</button>
+        <p id="recording-status" role="status">Ready to record.</p>
+        <audio id="recording-preview" controls hidden></audio>
+
+        <form id="recording-upload" method="post">
+            {% csrf_token %}
+            <button type="button" id="save-recording" disabled>Save Recording</button>
+        </form>
+
+        {% if saved_audio %}
+            <h2>Saved answer</h2>
+            <audio controls src="{{ saved_audio.url }}"></audio>
+            <h2>Answer Transcript</h2>
+            <form method="post"
+                action="{% url 'record_answer' session.pk question_number %}"
+                data-transcription-target="answer-transcript">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="transcribe_answer">
+                <button type="submit">Transcribe Answer</button>
+            </form>
+            <p id="transcription-status" role="status"></p>
+            <p id="transcription-status" role="status"></p>
+            <form method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="save_answer_transcript">
+                <input type="hidden" name="audio_name" value="{{ saved_audio.name }}">
+
+                <p>
+                    <label for="answer-transcript">Transcript text</label><br>
+                    <textarea id="answer-transcript" name="transcript" rows="5">{{ answer_transcript }}</textarea>
+                </p>
+                <button type="submit">Save Answer Transcript</button>
+            </form>
+        {% endif %}
+
+        <p><a href="{% url 'defense_detail' session.pk %}">Back to Session</a></p>
+    </main>
+</body>
+</html>
