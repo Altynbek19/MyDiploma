@@ -1,4 +1,4 @@
-<!doctype html>
+<!-- <!doctype html>
 
 {% load static %}
 <html lang="en">
@@ -20,5 +20,39 @@
 
         <a href="{% url 'home' %}">Back to Home</a>
     </main>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>New Defense Session</title>
+
+    <link rel="stylesheet" href="{% static 'defense/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'defense/css/new_defense.css' %}">
+</head>
+
+<body class="new_defense">
+
+    {% include 'defense/navigation.html' %}
+
+    <main>
+        <h1>New Defense Session</h1>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+
+            <button type="submit">Create Session</button>
+        </form>
+
+        <a href="{% url 'home' %}">Back to Home</a>
+    </main>
+
 </body>
 </html>

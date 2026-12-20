@@ -1,0 +1,52 @@
+{% load static %}
+
+<aside>
+
+    <!-- Website logo -->
+    <a class="brand" href="{% url 'home' %}">
+        <svg width="34" height="34" viewBox="0 0 32 32"
+             fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M2 12 16 5 30 12 16 19Z
+                     M7 15V22Q16 29 25 22V15
+                     M29 12V22"/>
+        </svg>
+        MyDiploma
+    </a>
+
+    <!-- Dashboard -->
+    <a class="dash" href="{% url 'home' %}">
+        <svg width="18" height="18"
+             fill="none" stroke="currentColor">
+            <path d="M1 1h6v6H1z
+                     M11 1h6v6h-6z
+                     M1 11h6v6H1z
+                     M11 11h6v6h-6z"/>
+        </svg>
+        Dashboard
+    </a>
+
+    <!-- Create new defense -->
+    <a class="new" href="{% url 'new_defense' %}">
+        <span>＋</span>
+        New Defense
+    </a>
+
+    <!-- Current defense session -->
+    {% if session.pk %}
+
+        <a href="{% url 'defense_detail' session.pk %}">
+            Session #{{ session.pk }}
+        </a>
+
+        <!-- Defense report -->
+        {% if session.questions_approved %}
+
+            <a href="{% url 'defense_report' session.pk %}">
+                Defense Report
+            </a>
+
+        {% endif %}
+
+    {% endif %}
+
+</aside>

@@ -1,4 +1,4 @@
-main > section > form {
+/* main > section > form {
     margin-top: 16px;
     padding-top: 16px;
     border-top: 1px solid #dce3ee;
@@ -35,5 +35,180 @@ main > section > form {
     h2,
     h3 {
         break-after: avoid;
+    }
+} */
+
+
+/* Report information */
+main > p {
+    color: #526886;
+    margin: 8px 0;
+}
+
+/* Print button */
+#print-report {
+    background: #102956;
+    margin-top: 15px;
+}
+
+/* Section titles */
+section h2 {
+    border-bottom: 1px solid #e5ebf4;
+    padding-bottom: 15px;
+}
+
+section h3 {
+    color: #205ad8;
+    margin-top: 24px;
+}
+
+/* Audio player */
+audio {
+    margin: 12px 0;
+}
+
+/* Teacher evaluation form */
+section form {
+    background: #f5f8fc;
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 12px;
+}
+
+form label {
+    display: inline-block;
+    min-width: 140px;
+}
+
+form input[type="number"],
+form select {
+    background: white;
+    color: #205ad8;
+    font-weight: 600;
+}
+
+form textarea {
+    background: white;
+    min-height: 100px;
+}
+
+/* Save review button */
+section form button {
+    background: #107a56;
+}
+
+/* AI review button */
+form:has([value="suggest_ai_review"]) {
+    background: none;
+    padding: 0;
+}
+
+form:has([value="suggest_ai_review"]) button {
+    background: #7046d6;
+}
+
+/* AI draft review */
+section div.screen-only {
+    background: #f6f2ff;
+    border-left: 4px solid #7046d6;
+    padding: 18px;
+    border-radius: 12px;
+    margin: 18px 0;
+}
+
+section div.screen-only h4 {
+    color: #7046d6;
+    margin-top: 0;
+}
+
+/* Saved score */
+section p:has(strong) {
+    background: #e1f7ee;
+    color: #107a56;
+    padding: 14px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* Back to Session */
+main > p > a {
+    color: #526886;
+}
+
+/* Hide printable details on screen */
+.print-only {
+    display: none;
+}
+
+/* Mobile devices */
+@media (max-width: 600px) {
+
+    form label {
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    section form {
+        padding: 14px;
+    }
+}
+
+/* Print and PDF */
+@media print {
+
+    @page {
+        size: A4;
+        margin: 20mm;
+    }
+
+    aside,
+    .screen-only,
+    audio,
+    button {
+        display: none;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+    body {
+        margin: 0;
+        background: white;
+        color: black;
+        font-size: 11pt;
+    }
+
+    main {
+        width: 100%;
+        margin: 0;
+    }
+
+    main > section {
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    h1 {
+        font-size: 22pt;
+    }
+
+    h2 {
+        font-size: 16pt;
+    }
+
+    section h3,
+    main > p,
+    section p:has(strong) {
+        color: black;
+    }
+
+    h2, h3, h4 {
+        break-after: avoid;
+    }
+
+    .print-only {
+        break-inside: avoid;
     }
 }

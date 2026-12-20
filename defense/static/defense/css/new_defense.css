@@ -1,3 +1,50 @@
-main > form {
+/* main > form {
     margin-bottom: 20px;
+} */
+
+/* Main container */
+main {
+    max-width: 850px;
+}
+
+/* Form fields */
+form p {
+    margin: 0 0 22px;
+}
+
+/* PDF upload area */
+input[type="file"] {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 30px 14px;
+    background: #f0f6ff;
+    border: 2px dashed #a7c4f5;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+input[type="file"]:hover {
+    background: #e4efff;
+    border-color: #205ad8;
+}
+
+/* Choose file button */
+input::file-selector-button {
+    background: #205ad8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-right: 12px;
+    cursor: pointer;
+}
+
+input::file-selector-button:hover {
+    background: #1849b5;
+}
+
+/* Back to Home */
+main > a {
+    color: #526886;
 }

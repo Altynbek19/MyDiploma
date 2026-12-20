@@ -1,4 +1,4 @@
-* {
+/* * {
     box-sizing: border-box;
 }
 
@@ -85,4 +85,212 @@ audio {
 
 #recording-preview {
     margin-top: 12px;
+} */
+
+/* General styles */
+
+
+/* General styles */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0 0 0 236px;
+    background: #f3f6fb;
+    color: #142846;
+    font: 15px/1.6 system-ui, sans-serif;
+}
+
+main {
+    width: min(1000px, 90%);
+    margin: 48px auto;
+    overflow-wrap: anywhere;
+}
+
+/* Headings */
+h1, h2, h3 {
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: clamp(28px, 3vw, 40px);
+    letter-spacing: -0.04em;
+    margin: 0 0 18px;
+}
+
+h2 {
+    font-size: 21px;
+    margin-top: 0;
+}
+
+h3 {
+    font-size: 17px;
+}
+
+/* Links */
+a {
+    color: #2057ce;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* Content cards */
+section, .new_defense form {
+    margin: 24px 0;
+    padding: clamp(18px, 3vw, 34px);
+    border: 1px solid #dee6f2;
+    border-radius: 20px;
+    background: white;
+    box-shadow: 0 5px 20px #18376106;
+}
+
+/* Sidebar */
+aside {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 236px;
+    height: 100vh;
+    padding: 32px 18px;
+    background: #10213f;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    overflow: auto;
+}
+
+aside a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #dbe6fc;
+    padding: 11px 14px;
+    border-radius: 10px;
+}
+
+.brand {
+    font-size: 21px;
+    color: white;
+    margin-bottom: 34px;
+}
+
+.brand svg {
+    color: #79cfff;
+}
+
+.home .dash,
+.new_defense .new,
+aside a:hover {
+    background: #234270;
+    color: white;
+    text-decoration: none;
+}
+
+/* Forms */
+label {
+    font-weight: 600;
+}
+
+input, select, textarea, button {
+    max-width: 100%;
+    padding: 10px;
+    border: 1px solid #cbd8eb;
+    border-radius: 10px;
+    background: #fafcff;
+    color: inherit;
+    font: inherit;
+}
+
+textarea, input[type="text"] {
+    display: block;
+    width: 100%;
+    margin: 8px 0 14px;
+}
+
+textarea {
+    resize: vertical;
+}
+
+input[type="number"] {
+    width: 90px;
+}
+
+/* Buttons */
+button {
+    background: #205ad8;
+    color: white;
+    font-weight: 600;
+    border: none;
+    padding: 11px 18px;
+    margin: 4px 0;
+    cursor: pointer;
+}
+
+button:enabled:hover {
+    filter: brightness(0.9);
+}
+
+button:disabled {
+    background: #e0e6ef;
+    color: #53627a;
+    cursor: default;
+}
+
+/* Audio recording */
+audio {
+    width: 100%;
+}
+
+#stop-recording:enabled {
+    background: #c52d41;
+}
+
+#save-recording:enabled {
+    background: #107a56;
+}
+
+/* Messages */
+[role="status"] {
+    color: #526886;
+}
+
+.errorlist,
+[role="alert"] {
+    color: #ad1842;
+}
+
+/* Mobile devices */
+@media (max-width: 850px) {
+
+    body {
+        margin: 0;
+    }
+
+    aside {
+        position: static;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        flex-wrap: wrap;
+        padding: 10px;
+    }
+
+    aside a {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .brand {
+        width: 100%;
+        margin: 0;
+    }
+
+    main {
+        margin: 24px auto;
+    }
 }

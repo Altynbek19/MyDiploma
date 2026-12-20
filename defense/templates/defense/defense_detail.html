@@ -1,4 +1,4 @@
-<!doctype html>
+<!-- <!doctype html>
 {% load static %}
 <html lang="en">
 <head>
@@ -145,5 +145,255 @@
 
         <a href="{% url 'home' %}">Back to Home</a>
     </main>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Defense Session</title>
+
+    <link rel="stylesheet" href="{% static 'defense/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'defense/css/defense_detail.css' %}">
+
+    <script src="{% static 'defense/js/recording.js' %}" defer></script>
+    <script src="{% static 'defense/js/presentation_transcription.js' %}" defer></script>
+</head>
+
+<body>
+
+    {% include 'defense/navigation.html' %}
+
+    <main>
+        <h1>{{ session.thesis_title }}</h1>
+
+        <p>Session #{{ session.pk }}</p>
+        <p>Uploaded file: {{ session.thesis_pdf.name }}</p>
+
+        <!-- Thesis text -->
+        <section>
+            <h2>Thesis Text</h2>
+
+            {% for message in messages %}
+                <p role="status">{{ message }}</p>
+            {% endfor %}
+
+            <form method="post" action="{% url 'extract_thesis_text' session.pk %}">
+                {% csrf_token %}
+                <button type="submit">Extract Thesis Text</button>
+            </form>
+
+            {% if session.thesis_text %}
+
+                <details>
+                    <summary>View extracted text</summary>
+                    {{ session.thesis_text|linebreaks }}
+                </details>
+
+                <form method="get" action="{% url 'defense_detail' session.pk %}#thesis-search">
+
+                    <label for="thesis-search">Search thesis text</label>
+
+                    <input
+                        type="text"
+                        id="thesis-search"
+                        name="thesis_query"
+                        value="{{ thesis_query }}"
+                        maxlength="120"
+                        required
+                    >
+
+                    <button type="submit">Search</button>
+                </form>
+
+                {% if thesis_query %}
+
+                    {% for passage in thesis_passages %}
+                        <article>
+                            <h3>Page {{ passage.page }}</h3>
+                            <p>{{ passage.text }}</p>
+                        </article>
+
+                    {% empty %}
+                        <p>No matching passages found.</p>
+                    {% endfor %}
+
+                {% endif %}
+
+            {% endif %}
+        </section>
+
+        <!-- Presentation recording -->
+        <section>
+            <h2>Presentation Recording</h2>
+
+            <button type="button" id="start-recording">
+                Start Recording
+            </button>
+
+            <button type="button" id="stop-recording" disabled>
+                Stop Recording
+            </button>
+
+            <p id="recording-status" role="status">
+                Ready to record.
+            </p>
+
+            <audio id="recording-preview" controls hidden></audio>
+
+            <form id="recording-upload" method="post">
+                {% csrf_token %}
+
+                <button type="button" id="save-recording" disabled>
+                    Save Recording
+                </button>
+            </form>
+
+            {% if session.presentation_audio %}
+
+                <h3>Saved presentation</h3>
+
+                <audio controls src="{{ session.presentation_audio.url }}">
+                </audio>
+
+            {% endif %}
+        </section>
+
+        <!-- Presentation transcript -->
+        <section>
+            <h2>Presentation Transcript</h2>
+
+            {% if session.presentation_audio %}
+
+                <form id="transcribe-presentation"
+                      method="post"
+                      action="{% url 'transcribe_presentation' session.pk %}"
+                      data-transcription-target="transcript">
+
+                    {% csrf_token %}
+
+                    <button type="submit">
+                        Transcribe Presentation
+                    </button>
+                </form>
+
+                <p id="transcription-status" role="status"></p>
+
+            {% endif %}
+
+            <form method="post" action="{% url 'save_transcript' session.pk %}">
+
+                {% csrf_token %}
+
+                <label for="transcript">Transcript text</label>
+
+                <textarea id="transcript" name="transcript" rows="6">{{ session.presentation_transcript }}</textarea>
+
+                <button type="submit">Save Transcript</button>
+
+            </form>
+
+            {% if session.thesis_text and session.presentation_transcript %}
+
+                <h3>Thesis Passages Matched to the Presentation</h3>
+
+                {% for passage in presentation_passages %}
+
+                    <article>
+                        <h4>Page {{ passage.page }}</h4>
+                        <p>{{ passage.text }}</p>
+                    </article>
+
+                {% empty %}
+
+                    <p>No thesis passages matched the saved transcript.</p>
+
+                {% endfor %}
+
+            {% endif %}
+        </section>
+
+        <!-- Defense questions -->
+        <section>
+            <h2>Defense Questions</h2>
+
+            {% if session.questions_approved %}
+
+                <p>Questions approved.</p>
+
+                <ol>
+                    <li>
+                        {{ session.question_one }}
+
+                        <a href="{% url 'record_answer' session.pk 1 %}">
+                            Record Answer 1
+                        </a>
+                    </li>
+
+                    <li>
+                        {{ session.question_two }}
+
+                        <a href="{% url 'record_answer' session.pk 2 %}">
+                            Record Answer 2
+                        </a>
+                    </li>
+                </ol>
+
+                <p>
+                    <a href="{% url 'defense_report' session.pk %}">
+                        View Defense Report
+                    </a>
+                </p>
+
+            {% elif session.question_one and session.question_two %}
+
+                <p>Review and edit both draft questions before approving them.</p>
+
+                <form method="post" action="{% url 'approve_questions' session.pk %}">
+
+                    {% csrf_token %}
+
+                    <p>
+                        <label for="question-one">Question 1</label>
+
+                        <textarea id="question-one" name="question_one" rows="3" required>{{ session.question_one }}</textarea>
+                    </p>
+
+                    <p>
+                        <label for="question-two">Question 2</label>
+
+                        <textarea id="question-two" name="question_two" rows="3" required>{{ session.question_two }}</textarea>
+                    </p>
+
+                    <button type="submit">Approve Questions</button>
+
+                </form>
+
+            {% elif session.presentation_transcript %}
+
+                <form method="post" action="{% url 'create_demo_questions' session.pk %}">
+
+                    {% csrf_token %}
+
+                    <button type="submit">Generate Draft Questions</button>
+
+                </form>
+
+            {% else %}
+
+                <p>Save the presentation transcript before generating questions.</p>
+
+            {% endif %}
+        </section>
+
+        <a href="{% url 'home' %}">Back to Home</a>
+
+    </main>
+
 </body>
 </html>

@@ -1,4 +1,4 @@
-<!doctype html>
+<!-- <!doctype html>
 {% load static %}
 <html lang="en">
 <head>
@@ -33,5 +33,69 @@
             </ul>
         </section>
     </main>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>MyDiploma | Dashboard</title>
+
+    <link rel="stylesheet" href="{% static 'defense/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'defense/css/home.css' %}">
+</head>
+
+<body class="home">
+
+    {% include 'defense/navigation.html' %}
+
+    <main>
+
+        <header>
+            <small>MYDIPLOMA / WORKSPACE</small>
+
+            <h1>Defense Dashboard</h1>
+
+            <p>Manage thesis presentations, oral answers and reviews.</p>
+
+            <a href="{% url 'new_defense' %}">＋ New Defense</a>
+        </header>
+
+        <section>
+            <h2>Defense Sessions <span>{{ sessions|length }}</span></h2>
+
+            <ul>
+                {% for session in sessions %}
+
+                    <li>
+                        <a href="{% url 'defense_detail' session.pk %}">
+                            {{ session.thesis_title }}
+                        </a>
+
+                        <span>Session #{{ session.pk }}</span>
+
+                        {% if session.questions_approved %}
+                            <a href="{% url 'defense_report' session.pk %}">
+                                View Report ↗
+                            </a>
+                        {% endif %}
+                    </li>
+
+                {% empty %}
+
+                    <li>No defense sessions yet.</li>
+
+                {% endfor %}
+            </ul>
+
+        </section>
+
+    </main>
+
 </body>
 </html>

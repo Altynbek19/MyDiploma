@@ -1,4 +1,4 @@
-{% load static %}
+<!-- {% load static %}
 <!doctype html>
 <html lang="en">
 <head>
@@ -116,5 +116,209 @@
             <a href="{% url 'defense_detail' session.pk %}">Back to Session</a>
         </p>
     </main>
+</body>
+</html> -->
+
+{% load static %}
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Defense Report</title>
+
+    <link rel="stylesheet" href="{% static 'defense/css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'defense/css/defense_report.css' %}">
+
+    <script src="{% static 'defense/js/defense_report.js' %}" defer></script>
+</head>
+
+<body>
+
+    {% include 'defense/navigation.html' %}
+
+    <main>
+
+        <h1>Defense Report</h1>
+
+        <p>Session #{{ session.pk }}</p>
+
+        <p>
+            <strong>Reviewed answers:</strong>
+            {{ reviewed_count }} of {{ answers|length }}
+        </p>
+
+        <button type="button" id="print-report" class="screen-only">
+            Print / Save PDF
+        </button>
+
+        <!-- Thesis information -->
+        <section>
+            <h2>Thesis</h2>
+            <p>{{ session.thesis_title }}</p>
+        </section>
+
+        <!-- Presentation -->
+        <section>
+            <h2>Presentation</h2>
+
+            {% if session.presentation_audio %}
+
+                <audio controls preload="metadata"
+                       src="{{ session.presentation_audio.url }}">
+                </audio>
+
+            {% else %}
+
+                <p>No presentation recording saved.</p>
+
+            {% endif %}
+
+            <h3>Presentation Transcript</h3>
+
+            {{ session.presentation_transcript|default:"No transcript saved."|linebreaks }}
+
+        </section>
+
+        <!-- Questions and answers -->
+        {% for answer in answers %}
+
+            <section>
+
+                <h2>Question {{ forloop.counter }}</h2>
+
+                <p>{{ answer.question }}</p>
+
+                {% if answer.audio %}
+
+                    <audio controls preload="metadata"
+                           src="{{ answer.audio.url }}">
+                    </audio>
+
+                {% else %}
+
+                    <p>No answer recording saved.</p>
+
+                {% endif %}
+
+                <h3>Answer Transcript</h3>
+
+                {{ answer.transcript|default:"No transcript saved."|linebreaks }}
+
+                <!-- Teacher review -->
+                <h3>Teacher Review</h3>
+
+                {% if answer.is_reviewed %}
+
+                    <p>
+                        <strong>Saved score:</strong>
+                        {{ answer.total_score }}/6
+                    </p>
+
+                    <!-- Printable evaluation -->
+                    <div class="print-only">
+
+                        <ul>
+                            <li>Relevance: {{ answer.saved_review.relevance }}/2</li>
+                            <li>Completeness: {{ answer.saved_review.completeness }}/2</li>
+                            <li>Reasoning: {{ answer.saved_review.reasoning }}/2</li>
+                        </ul>
+
+                        {% if answer.saved_review.feedback %}
+
+                            <h4>Teacher Feedback</h4>
+
+                            {{ answer.saved_review.feedback|linebreaks }}
+
+                        {% endif %}
+
+                    </div>
+
+                {% else %}
+
+                    <p>Awaiting review.</p>
+
+                {% endif %}
+
+                {% if answer.can_review %}
+
+                    <!-- AI review -->
+                    <form method="post" class="screen-only">
+
+                        {% csrf_token %}
+
+                        <input type="hidden" name="answer_number" value="{{ answer.number }}">
+
+                        <input type="hidden" name="action" value="suggest_ai_review">
+
+                        <button type="submit">Suggest AI Review</button>
+
+                    </form>
+
+                    {% if answer.ai_error %}
+
+                        <p class="screen-only" role="alert">
+                            {{ answer.ai_error }}
+                        </p>
+
+                    {% endif %}
+
+                    {% if answer.ai_review %}
+
+                        <div class="screen-only">
+
+                            <h4>AI Draft Review</h4>
+
+                            <ul>
+                                <li>Relevance: {{ answer.ai_review.relevance }}/2</li>
+                                <li>Completeness: {{ answer.ai_review.completeness }}/2</li>
+                                <li>Reasoning: {{ answer.ai_review.reasoning }}/2</li>
+                            </ul>
+
+                            <p>{{ answer.ai_review.feedback }}</p>
+
+                        </div>
+
+                    {% endif %}
+
+                    <!-- Manual evaluation -->
+                    <form method="post" class="screen-only">
+
+                        {% csrf_token %}
+
+                        <input type="hidden" name="answer_number" value="{{ answer.number }}">
+
+                        <p>Score each criterion from 0 to 2.</p>
+
+                        {{ answer.review_form.as_p }}
+
+                        <button type="submit">
+                            Save Review for Answer {{ answer.number }}
+                        </button>
+
+                    </form>
+
+                {% else %}
+
+                    <p class="screen-only">
+                        Save the recording and transcript before reviewing this answer.
+                    </p>
+
+                {% endif %}
+
+            </section>
+
+        {% endfor %}
+
+        <p class="screen-only">
+            <a href="{% url 'defense_detail' session.pk %}">
+                Back to Session
+            </a>
+        </p>
+
+    </main>
+
 </body>
 </html>
